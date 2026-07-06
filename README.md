@@ -36,7 +36,7 @@
 | Field          | Details                                                                                 |
 | -------------- | --------------------------------------------------------------------------------------- |
 | Full Name      | Varen Venketraju                                                                        |
-| Student Number | ST10481447                                                                              |
+| Student Number |                                                                               |
 | Module         | PROG6221 - Programming 2A                                                               |
 | Submission     | Final POE Part 3 - Windows Presentation Foundation Graphical User Interface Application |
 
@@ -65,7 +65,7 @@ The final application is designed as one complete desktop system. Users can chat
 
 A full demonstration of the CyberSecurity ChatBot Final POE Part 3 application has been submitted as a YT Link
 
-**Video Submission:** https://youtu.be/FqoqJzecYCw 
+**Video Submission:** 
 
 ---
 
