@@ -1,0 +1,48 @@
+name: Build PROG6221 Part 3 WPF Application
+ 
+on:
+
+  push:
+
+    branches:
+
+      - master
+
+      - main
+ 
+  pull_request:
+
+    branches:
+
+      - master
+
+      - main
+ 
+jobs:
+
+  build:
+
+    runs-on: windows-latest
+ 
+    steps:
+
+      - name: Checkout repository code
+
+        uses: actions/checkout@v4
+ 
+      - name: Set up .NET 8 SDK
+
+        uses: actions/setup-dotnet@v4
+
+        with:
+
+          dotnet-version: '8.0.x'
+ 
+      - name: Restore project dependencies
+
+        run: dotnet restore PROG6221_POE_P3_ST10481447.csproj
+ 
+      - name: Build project in Release configuration
+
+        run: dotnet build PROG6221_POE_P3_ST10481447.csproj --configuration Release --no-restore
+ 
