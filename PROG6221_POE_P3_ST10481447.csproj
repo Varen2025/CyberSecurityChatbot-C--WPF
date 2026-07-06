@@ -1,0 +1,79 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<!--
+      This property group controls the main project settings.
+      The project is a Windows desktop application because Part 3 must remain GUI based.
+  -->
+	<PropertyGroup>
+
+		<!--
+        WinExe means the project runs as a Windows application instead of opening a console window.
+    -->
+		<OutputType>WinExe</OutputType>
+
+		<!--
+        The project targets .NET 8 for Windows because WPF applications require a Windows target framework.
+    -->
+		<TargetFramework>net8.0-windows</TargetFramework>
+
+		<!--
+        Nullable is enabled to help catch possible null value issues during development.
+    -->
+		<Nullable>enable</Nullable>
+
+		<!--
+        ImplicitUsings automatically includes common .NET namespaces to reduce repeated using statements.
+    -->
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!--
+        UseWPF enables Windows Presentation Foundation support for the GUI application.
+    -->
+		<UseWPF>true</UseWPF>
+
+	</PropertyGroup>
+
+	<!--
+      This item group adds the MySQL package needed for Part 3 database integration.
+      The Task Assistant uses this package to store tasks in the MySQL database.
+  -->
+	<ItemGroup>
+
+		<!--
+        MySql.Data provides MySqlConnection, MySqlCommand and MySqlDataReader.
+        These classes are used in DatabaseConnection.cs and TaskRepository.cs.
+    -->
+		<PackageReference Include="MySql.Data" Version="8.4.0" />
+
+	</ItemGroup>
+
+	<!--
+      This item group removes greeting.wav from the default None item type.
+      It is then re-added below as a Content file so it can be copied to the output folder.
+  -->
+	<ItemGroup>
+
+		<!--
+        This prevents Visual Studio from treating the WAV file as a normal unused file.
+    -->
+		<None Remove="Resources\greeting.wav" />
+
+	</ItemGroup>
+
+	<!--
+      This item group includes the voice greeting file in the project output.
+      This keeps the Part 1 voice greeting working inside the final Part 3 GUI.
+  -->
+	<ItemGroup>
+
+		<!--
+        CopyToOutputDirectory set to Always means greeting.wav is copied every time the project builds.
+        This helps AudioPlayer.cs find and play the file when the application starts.
+    -->
+		<Content Include="Resources\greeting.wav">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+
+	</ItemGroup>
+
+</Project>
